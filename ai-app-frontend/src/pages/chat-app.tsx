@@ -93,11 +93,16 @@ export default function ChatApp() {
 
         const built = buildConvoPrompt(activeConvo, userMsg.content, 12, 1800);
 
+        const payload = {
+            question: userMsg.content,
+            history: built
+        };
+
         try {
             const res = await fetch("/api/ask", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ question: built })
+                body: JSON.stringify(payload)
             });
             if (!res.ok) throw new Error((await res.text()) || res.statusText);
             const json = await res.json();
